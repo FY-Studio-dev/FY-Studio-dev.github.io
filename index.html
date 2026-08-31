@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方圆工作室 · 应用</title>
+  <!-- Font Awesome 5 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #e7f6fc 0%, #d4edf5 100%);
+      min-height: 100vh;
+      color: #1a3340;
+      overflow-x: hidden;
+      padding: 0 0 1px 0;
+    }
+
+    /* ---------- 顶部导航 ---------- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      background: rgba(220, 240, 248, 0.65);
+      border-bottom: 1px solid rgba(0, 120, 160, 0.15);
+      box-shadow: 0 4px 20px rgba(0, 80, 120, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 68px;
+      opacity: 0;
+      animation: navFadeIn 0.6s ease 0.2s forwards;
+    }
+
+    @keyframes navFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .navbar {
+      transform: translateY(-10px);
+    }
+
+    .navbar .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #0a4b5e;
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+    }
+    .navbar .brand i {
+      font-size: 1.8rem;
+      color: #008bb5;
+      transition: transform 0.3s ease;
+    }
+    .navbar .brand:hover i {
+      transform: rotate(-10deg) scale(1.1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-links a {
+      color: #0a4b5e;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 40px;
+      background: rgba(0, 120, 160, 0.04);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid transparent;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #008bb5;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      border-radius: 4px;
+    }
+    .nav-links a:hover::after {
+      width: 60%;
+    }
+    .nav-links a:hover {
+      background: rgba(0, 140, 180, 0.12);
+      border-color: rgba(0, 140, 180, 0.25);
+      color: #003544;
+      transform: translateY(-2px);
+    }
+    .nav-links a i {
+      margin-right: 5px;
+      color: #008bb5;
+    }
+
+    /* ---------- 主内容 ---------- */
+    .container {
+      max-width: 1000px;
+      margin: 90px auto 30px;
+      padding: 0 20px;
+      animation: contentRise 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+      opacity: 0;
+      transform: translateY(40px) scale(0.98);
+    }
+
+    @keyframes contentRise {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 卡片样式 - 增加悬停微动效 */
+    .glass-card {
+      background: rgba(220, 242, 250, 0.35);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 16px 40px rgba(0, 60, 90, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+      padding: 30px 30px 20px;
+      margin-bottom: 40px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.4s ease,
+                  border-color 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(0, 80, 120, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      border-color: rgba(0, 180, 220, 0.2);
+    }
+
+    h1 {
+      color: #065a73;
+      font-weight: 600;
+      font-size: 2.2rem;
+      border-left: 6px solid #00a3c9;
+      padding-left: 18px;
+      margin: 30px 0 20px 0;
+      transition: border-color 0.3s ease;
+    }
+    h1:hover {
+      border-color: #66d0f0;
+    }
+    h1:first-of-type { margin-top: 0; }
+
+    h1 i {
+      transition: transform 0.3s ease;
+    }
+    h1:hover i {
+      transform: rotate(8deg) scale(1.05);
+    }
+
+    h2 {
+      color: #0b5e7a;
+      background: rgba(0, 160, 200, 0.06);
+      padding: 10px 18px;
+      border-radius: 60px;
+      display: inline-block;
+      font-weight: 500;
+      font-size: 1.6rem;
+      border: 1px solid rgba(0, 160, 200, 0.10);
+      margin: 18px 0 12px 0;
+      transition: all 0.3s ease;
+    }
+    h2:hover {
+      background: rgba(0, 160, 200, 0.12);
+      border-color: rgba(0, 160, 200, 0.25);
+      transform: scale(1.02);
+    }
+
+    h3 {
+      color: #0f5f77;
+      font-weight: 500;
+      font-size: 1.3rem;
+      margin: 20px 0 6px 0;
+      border-bottom: 1px dashed rgba(0, 140, 180, 0.15);
+      padding-bottom: 4px;
+      transition: border-color 0.3s ease;
+    }
+    h3:hover {
+      border-bottom-color: rgba(0, 140, 180, 0.4);
+    }
+
+    p, li {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #1a3d4a;
+    }
+    ul, ol { padding-left: 24px; margin: 8px 0 12px 0; }
+    ul li, ol li {
+      margin-bottom: 6px;
+      transition: transform 0.2s ease, color 0.2s ease;
+      cursor: default;
+    }
+    ul li:hover {
+      transform: translateX(6px);
+      color: #065a73;
+    }
+    ul li::marker { color: #008bb5; transition: color 0.3s; }
+    ul li:hover::marker { color: #00c8ff; }
+
+    ol { list-style-type: decimal-leading-zero; }
+    ol li::marker { color: #008bb5; font-weight: 600; transition: color 0.3s; }
+    ol li:hover::marker { color: #00c8ff; }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #7fc9e0, #4baac9, transparent);
+      margin: 30px 0 20px 0;
+      opacity: 0.25;
+      transition: opacity 0.4s ease;
+    }
+    hr:hover {
+      opacity: 0.5;
+    }
+
+    /* 下载按钮 - 增强动效 */
+    .btn-glass {
+      display: inline-block;
+      background: rgba(0, 160, 200, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(0, 150, 190, 0.2);
+      padding: 14px 48px;
+      border-radius: 80px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #06516a;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 8px 24px rgba(0, 120, 160, 0.06);
+      letter-spacing: 1.5px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.4), rgba(0, 150, 200, 0.02));
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-glass::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0,200,255,0.1) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      transform: scale(0.5);
+    }
+    .btn-glass:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .btn-glass i { margin-right: 12px; color: #008bb5; transition: transform 0.3s ease; }
+    .btn-glass:hover {
+      background: rgba(0, 160, 200, 0.12);
+      border-color: #008bb5;
+      transform: scale(1.04) translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 140, 180, 0.15);
+      color: #003544;
+    }
+    .btn-glass:hover i {
+      transform: translateY(-2px) scale(1.1);
+    }
+    .download-wrap { text-align: center; margin: 20px 0 10px; }
+
+    /* ---------- 内测通知卡片 (特殊样式) ---------- */
+    .beta-card {
+      background: linear-gradient(145deg, rgba(255, 215, 0, 0.08), rgba(255, 180, 0, 0.04));
+      border: 2px solid rgba(255, 193, 7, 0.3);
+      border-radius: 40px;
+      padding: 30px 35px 28px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(12px) saturate(150%);
+      box-shadow: 0 16px 40px rgba(255, 193, 7, 0.06), inset 0 0 0 1px rgba(255, 193, 7, 0.08);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .beta-card::before {
+      content: '⚠';
+      position: absolute;
+      top: -20px;
+      right: -10px;
+      font-size: 100px;
+      opacity: 0.04;
+      transform: rotate(15deg);
+      pointer-events: none;
+    }
+    .beta-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(255, 193, 7, 0.5);
+      box-shadow: 0 24px 60px rgba(255, 193, 7, 0.10);
+    }
+    .beta-card .beta-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .beta-card .beta-header i {
+      font-size: 2.2rem;
+      color: #f9a825;
+      animation: pulseIcon 2s ease-in-out infinite;
+    }
+    @keyframes pulseIcon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.8; }
+    }
+    .beta-card .beta-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e65100;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 30px rgba(255, 193, 7, 0.1);
+    }
+    .beta-card .beta-title i {
+      font-size: 1.4rem;
+      margin-right: 8px;
+      color: #f57c00;
+    }
+    .beta-card .beta-desc {
+      font-size: 1.05rem;
+      color: #4e342e;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 12px 20px;
+      border-radius: 24px;
+      margin: 12px 0 16px 0;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      line-height: 1.6;
+    }
+    .beta-card .beta-desc i {
+      color: #f57c00;
+      margin-right: 8px;
+    }
+    .beta-card .btn-beta {
+      display: inline-block;
+      background: linear-gradient(145deg, #ff8f00, #f57c00);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 193, 7, 0.3);
+      padding: 14px 44px;
+      border-radius: 80px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 8px 30px rgba(255, 152, 0, 0.2);
+      letter-spacing: 1px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: none;
+    }
+    .beta-card .btn-beta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      transform: scale(0.5);
+    }
+    .beta-card .btn-beta:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .beta-card .btn-beta:hover {
+      transform: scale(1.05) translateY(-3px);
+      box-shadow: 0 12px 40px rgba(255, 152, 0, 0.35);
+      background: linear-gradient(145deg, #ffa000, #ef6c00);
+    }
+    .beta-card .btn-beta i {
+      margin-right: 10px;
+      transition: transform 0.3s ease;
+    }
+    .beta-card .btn-beta:hover i {
+      transform: translateY(-2px) scale(1.1);
+    }
+    .beta-card .beta-badge {
+      display: inline-block;
+      background: rgba(255, 193, 7, 0.15);
+      color: #e65100;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 193, 7, 0.2);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-left: 10px;
+    }
+
+    /* 时间轴 - 增加悬停动效 */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+      margin: 20px 0 10px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: linear-gradient(180deg, #4bb5d6, #7fc9e0, #b0dce8);
+      border-radius: 6px;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+    .timeline:hover::before {
+      opacity: 1;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 28px 28px;
+      animation: timelineFadeIn 0.6s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+
+    @keyframes timelineFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      background: #e3f4fa;
+      border: 3px solid #008bb5;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(0, 160, 200, 0.08);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .timeline-item:hover::before {
+      background: #b0e4f0;
+      transform: scale(1.25);
+      box-shadow: 0 0 0 8px rgba(0, 160, 200, 0.12);
+    }
+
+    .timeline-item .timeline-date {
+      font-weight: 600;
+      color: #065a73;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      display: inline-block;
+      padding: 0 12px 0 0;
+      margin-bottom: 2px;
+      transition: color 0.3s;
+    }
+    .timeline-item:hover .timeline-date {
+      color: #0099cc;
+    }
+
+    .timeline-item .timeline-content {
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(4px);
+      border-radius: 24px;
+      padding: 12px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 12px rgba(0, 60, 90, 0.02);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .timeline-item .timeline-content:hover {
+      background: rgba(255, 255, 255, 0.55);
+      border-color: rgba(0, 160, 200, 0.25);
+      transform: translateX(6px) scale(1.01);
+      box-shadow: 0 8px 24px rgba(0, 60, 90, 0.06);
+    }
+    .timeline-item .timeline-content p { margin: 0; color: #1a3d4a; }
+    .timeline-item .timeline-content i {
+      color: #008bb5;
+      margin-right: 8px;
+      width: 20px;
+      transition: transform 0.3s ease;
+    }
+    .timeline-item .timeline-content:hover i {
+      transform: scale(1.2) rotate(-5deg);
+    }
+
+    /* 联系我们 - 全宽黑色方块，内部卡片悬停动效 */
+    .contact-full {
+      width: 100%;
+      background: #0a141c;
+      padding: 50px 20px 40px;
+      margin-top: 40px;
+      box-shadow: inset 0 8px 40px rgba(0, 0, 0, 0.3);
+      animation: contactRise 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    @keyframes contactRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .contact-full .contact-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .contact-full h1 {
+      color: #e6f7ff;
+      border-left-color: #b0e4ff;
+      text-shadow: 0 0 20px rgba(0, 160, 200, 0.15);
+      margin-top: 0;
+    }
+    .contact-full .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .contact-full .contact-item {
+      background: #1e2e3a;
+      border-radius: 60px;
+      padding: 12px 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: default;
+    }
+    .contact-full .contact-item:hover {
+      background: #2a3e4c;
+      border-color: rgba(0, 180, 220, 0.2);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+    .contact-full .contact-item i {
+      color: #7ac8e0;
+      width: 24px;
+      font-size: 1.1rem;
+      transition: transform 0.3s ease;
+    }
+    .contact-full .contact-item:hover i {
+      transform: scale(1.2) rotate(-8deg);
+    }
+    .contact-full .contact-item span { color: #e8f4fa; }
+    .contact-full .contact-footer {
+      margin-top: 24px;
+      font-size: 0.9rem;
+      opacity: 0.5;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 18px;
+      color: #a0bcc8;
+      transition: opacity 0.3s ease;
+    }
+    .contact-full .contact-footer:hover {
+      opacity: 0.8;
+    }
+
+    /* 响应式 */
+    @media (max-width: 680px) {
+      .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 8px 12px;
+        gap: 6px;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 4px;
+      }
+      .nav-links a {
+        font-size: 0.7rem;
+        padding: 4px 10px;
+      }
+      .container {
+        margin-top: 120px;
+        padding: 0 16px;
+      }
+      h1 { font-size: 1.8rem; }
+      .timeline { padding-left: 20px; }
+      .timeline-item { padding-left: 20px; }
+      .timeline-item::before { left: -18px; width: 12px; height: 12px; }
+      .contact-full { padding: 30px 16px 30px; }
+      .contact-full .contact-item { padding: 10px 18px; font-size: 0.9rem; border-radius: 40px; }
+      .beta-card { padding: 24px 20px; }
+      .beta-card .beta-title { font-size: 1.4rem; }
+      .beta-card .btn-beta { padding: 12px 30px; font-size: 1.0rem; }
+    }
+    @media (max-width: 480px) {
+      .glass-card { padding: 18px 16px; }
+      .btn-glass { padding: 12px 30px; font-size: 1.0rem; }
+      .contact-full .contact-grid { flex-direction: column; align-items: stretch; }
+      .contact-full .contact-item { justify-content: center; }
+      .beta-card .beta-header i { font-size: 1.6rem; }
+    }
+    .section-marker { scroll-margin-top: 85px; }
+
+    /* 列表项图标微动 */
+    .fa-li {
+      transition: transform 0.3s ease;
+    }
+    li:hover .fa-li {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="navbar">
+    <div class="brand">
+      <i class="fas fa-cube"></i>
+      <span>方圆工作室</span>
+    </div>
+    <div class="nav-links">
+      <a href="#intro"><i class="fas fa-rocket"></i>介绍</a>
+      <a href="#detail"><i class="fas fa-file-alt"></i>详细</a>
+      <a href="#changelog"><i class="fas fa-history"></i>更新</a>
+      <a href="#contact"><i class="fas fa-phone-alt"></i>联系</a>
+    </div>
+  </header>
+
+  <!-- 主内容 -->
+  <div class="container">
+    <!-- ==========================================================
+         内测通知卡片 (新增)
+         ========================================================== -->
+    <div class="beta-card">
+      <div class="beta-header">
+        <i class="fas fa-flask"></i>
+        <span class="beta-title"><i class="fas fa-exclamation-triangle"></i> 本应用开始内测！禁止外传！</span>
+        <span class="beta-badge">Closed Beta</span>
+      </div>
+      <div class="beta-desc">
+        <i class="fas fa-info-circle"></i> 当前应用开始内测，没有正式对外开放，里面全部关于服务内容均无效。
+      </div>
+      <div class="beta-desc"style="color:red;font-size:8px">
+        <i class="fas fa-desc"style="color:red;"></i> 注意！进入后需要输入账号，若你不是测试员，尽量不要下载，等待应用开放后下载！
+      </div>
+      <div style="text-align: center; margin-top: 6px;">
+        <a href="./base.apk" class="btn-beta">
+          <i class="fas fa-download"></i> 下载内测版本
+        </a>
+      </div>
+    </div>
+
+    <!-- 下载区 (正式版) -->
+    <div class="glass-card" style="text-align:center; padding: 30px 20px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px;">
+        <i class="fas fa-download" style="font-size: 3rem; color: #008bb5; transition: transform 0.3s ease;"></i>
+        <div>
+          <div style="font-size: 1.8rem; font-weight: 300; color: #06516a;">方圆·应用</div>
+          <div style="opacity: 0.6;">v1.0 · 即刻体验</div>
+        </div>
+      </div>
+      <div class="download-wrap">
+        <a href="#" class="btn-glass"><i class="fas fa-arrow-circle-down"></i>等待应用发布</a>
+      </div>
+      <div style="font-size: 0.85rem; opacity: 0.4; margin-top: 6px;">完全免费 · 轻量流畅</div>
+    </div>
+    <section id="intro" class="section-marker">
+      <div class="glass-card">
+
+        <h1><i style="color:#008bb5; margin-right: 10px;"></i>我们能帮助的</h1>
+        <p style="font-size: 1.1rem;">里面有没有您的困扰？我们或许能帮助你！</p>
+        <ul style="list-style-type: none; padding-left: 0; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
+          <li style="background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 40px; border:1px solid rgba(255,255,255,0.5); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default;">
+            <i style="color: #d4a017; margin-right: 6px;"></i> 代买服务，超方便！
+          </li><hr>
+            <p style="font-size: 1.1rem;color:gray;">不会/想取件？我们教/取。</p><hr>
+            <p style="font-size: 1.1rem;color:gray;">不敢去驿站？我们帮。</p><hr>
+            <p style="font-size: 1.1rem;color:gray;">不想让家长看到？我们藏。</p><hr>
+           <li style="background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 40px; border:1px solid rgba(255,255,255,0.5); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default;">
+            <i style="color: #d4a017; margin-right: 6px;"></i> 无规则社区 · 畅所欲言
+            <p style="font-size: 1.1rem;color:gray;">无敏感词限制，随便发。没有上限的点赞，你自己也能给自己点赞，变成<i>小网红</i></p>
+          </li>
+        </ul>
+        <style>
+
+    <!-- 介绍应用 -->
+    <section id="intro" class="section-marker">
+      <div class="glass-card">
+        <h1><i class="fas fa-info-circle" style="color:#008bb5; margin-right: 10px;"></i>介绍应用</h1>
+        <p style="font-size: 1.1rem;"><u>方圆工作室</u> 出品的「应用」APP，集社交、任务、虚拟积分于一体。</p>
+        <ul style="list-style-type: none; padding-left: 0; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
+          <li style="background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 40px; border:1px solid rgba(255,255,255,0.5); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default;">
+            <i class="fas fa-coins" style="color: #d4a017; margin-right: 6px;"></i> 虚拟积分 · 享受服务
+          </li>
+          <li style="background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 40px; border:1px solid rgba(255,255,255,0.5); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default;">
+            <i class="fas fa-users" style="color: #008bb5; margin-right: 6px;"></i> 社区交流 · 认识更多人
+          </li>
+          <li style="background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 40px; border:1px solid rgba(255,255,255,0.5); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default;">
+            <i class="fas fa-comment-dots" style="color: #008bb5; margin-right: 6px;"></i> 方圆自研聊天 · 2人小空间
+          </li>
+          <li style="background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 40px; border:1px solid rgba(255,255,255,0.5); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default;">
+            <i class="fas fa-tasks" style="color: #008bb5; margin-right: 6px;"></i> 任务平台 · 让事情更简单
+          </li>
+          <li style="background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 40px; border:1px solid rgba(255,255,255,0.5); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default;">
+            <i class="fas fa-shield-alt" style="color: #008bb5; margin-right: 6px;"></i> 完全免费 · 聊天不冒充
+          </li>
+        </ul>
+        <style>
+          .glass-card ul li:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: rgba(255,255,255,0.5) !important;
+            border-color: rgba(0, 160, 200, 0.3) !important;
+            box-shadow: 0 8px 24px rgba(0, 80, 120, 0.06);
+          }
+        </style>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- 详细内容 -->
+    <section id="detail" class="section-marker">
+      <div class="glass-card">
+        <h1><i class="fas fa-list-ul" style="color:#008bb5; margin-right: 10px;"></i>详细内容</h1>
+
+        <h2><i class="fas fa-gavel"></i> 用户协议与隐私政策</h2>
+        <div style="background: rgba(255,255,255,0.15); border-radius: 28px; padding: 16px 20px; margin-top: 6px; transition: all 0.3s ease;">
+          <h3>📄 用户协议</h3>
+          <p><i class="fas fa-asterisk" style="color: #008bb5; font-size: 0.6rem;"></i> 本应用仅辅助工具，不做真实收付款。使用本应用需要遵循以下规定，并且你需要同意。否则请立即卸载我们的应用，如果进入应用，则代表你默认用户协议与隐私政策。<br>本应用由方圆工作室制作（以下简称我们）。</p>
+          <p><strong>第一章 我们需要的权限</strong><br>我们需要获取存储权限，相机权限，网络权限，读取您的相册权限。</p>
+          <ul>
+            <li><i class="fas fa-database"></i> 存储权限：存储您的个人信息以方便之后的登录，若不授予此权限，您可能需要反复登录，或者登录失败。</li>
+            <li><i class="fas fa-camera"></i> 相机权限：在方圆会功能聊天控件中，需要用到加好友扫一扫。获取您的摄像头权限，对二维码进行扫描。方便你更快的与别人建立交流。</li>
+            <li><i class="fas fa-wifi"></i> 网络权限：此应用需要联网。为了你与其他人的交流以及账号的交涉，务必提供网络权限以连接至服务器。</li>
+            <li><i class="fas fa-images"></i> 相册权限：在选择头像等等功能，需要通过读取您手机的照片上传至云端。若您不给予此项权限，将无法获得多彩的头像。</li>
+          </ul>
+          <p><i class="fas fa-credit-card"></i> 1.5 虚拟银行卡：在当前应用中，钱包所谓的钱只是一串数字，并不能用于现实交易。只能在本应用中使用，进行交互，享有我们提供的服务功能。银行卡号只作为辨认名来使用，无任何其他用途。</p>
+          <h3>第二章 我们禁止的</h3>
+          <ul>
+            <li>2.1 对我们的服务器：禁止采用任何非法手段，黑客工具对我们的服务器进行骚扰，Dos攻击，DDos攻击，SQL注入，XSS攻击，CSRF攻击，会话劫持令牌等任何有害于本服务器运行的操作，都将会依法追究法律责任，赔偿我们的损失。</li>
+            <li>2.2 对于虚拟钱包：虚拟钱包并不是人民币，但仍然能享受我们的服务，并形如人民币一样进行扣费。禁止入侵服务器并更改钱包余额等不公平的行为操作，对注册表进行修改。</li>
+            <li>2.3 对于方圆会：在社区中，禁止发布低俗，色情，暴力的内容，当被举报，按情节严重大小给予处罚。为了保障您的隐私，以及应用服务器能力上限，私聊无法介入管理。</li>
+            <li>2.4 您自愿的：您在方圆会发布的信息，即视为您同意授权本平台及平台内的其他用户，在平台内部进行非商业性质的查看、互动与交流。</li>
+          </ul>
+          <h3>第三章 我们不承担的[免责声明]</h3>
+          <ul>
+            <li>3.1 没有因果关系的对用户造成的损失：因自然灾害，战争，学校政策调整，网络服务商中断等不可控因素，导致应用服务中断，数据丢失或无法正常使用，平台不承担任何责任。</li>
+            <li>3.2 因个人原因包括但不限于忘记口令，主动泄露，VIP卡密，手机丢失，误删应用等导致的账号被盗，余额损失，信息泄露等后果，均由用户自己承担并解决。</li>
+            <li>3.3 本应用为免费工具，仅供同学之间互助使用，我们尽力保证服务的稳定，隐私和安全。但不对服务的完整性，可靠性，时效性做出任何明示或默示的担保。因应用bug，服务器故障，数据传输错误等造成的任何直接或间接损失，平台不承担任何的赔偿责任。</li>
+            <li>3.4 本平台仅提供信息展示与交互服务，用户之间因交易，聊天内容等产生的任何纠纷均由双方自行协商解决，平台不承担任何调解或赔偿责任。</li>
+          </ul>
+          <p><strong>违反的处罚：</strong>若违反上述约定，情节轻者，账号拉黑并封禁处置，情节重者，将挂首页通报，若侵犯到我们的权利，将追求我们的损失与法律责任。您务必同意上述条款，否则无法使用此应用。</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.10); border-radius: 28px; padding: 16px 20px; margin-top: 20px; transition: all 0.3s ease;">
+          <h3>🔐 隐私政策</h3>
+          <p>1. 读取您手机上的数据之后：读取后，我们不会将您的数据卖给第三方以此获取盈利。您的各项数据仅用于应用线上与他人交互。</p>
+          <p>2. 用户数据尽力保障：专门的管理员定时检查，敏感词汇检查提醒，并且我们尽力保障用户的聊天与账号安全。</p>
+          <p>3. 用户的数据以及用户对应的处理：用户包含的数据有：您的卡号，您的会员号，激活时间以及日期，您在方圆会的账号，头像及其基本信息，聊天记录，好友。您有权注销在方圆会的账号，好友，聊天记录，以及您的VIP。注销方圆会的账号在设置里完成，注销您的VIP卡号需联系作者解绑并删除，并且无法再享受任何有关当前应用及我们的服务。</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.10); border-radius: 28px; padding: 16px 20px; margin-top: 20px; transition: all 0.3s ease;">
+          <h3>💰 积分购买以及使用规则</h3>
+          <ul>
+            <li><i class="fas fa-coins"></i> 1.1 什么是积分？积分非法定货币，只是一串数字用来购买我们的服务。</li>
+            <li>1.2 我如何购买积分？<br>1.2.1 直接用人民币充值：在充值界面，使用微信扫一扫，在备注页输入唯一的订单号，完成后无需审核，更快的速度打到您的账户。<br>1.2.2 通过其他方式获得积分：① 好友通过卡号转账你收款；② 应用的任务页面领取并完成任务。</li>
+            <li>1.2.3 不可逆转：积分无法兑换成人民币，只能在应用内部使用。但积分可以转账给您的好友。</li>
+            <li>1.3 积分丢失免责声明：不是因为我们服务器崩溃而导致数据丢失的，包括但不限于盗号，施舍他人，遗失等任何自行行为或他人行为，您应当自己调查并处理，我们不承担任何责任。</li>
+          </ul>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.10); border-radius: 28px; padding: 16px 20px; margin-top: 20px; transition: all 0.3s ease;">
+          <h3>👑 会员制度及其规则</h3>
+          <p>1.1 什么是会员制度：会员制度分为两个等级VIP与SVIP。<br>1.2 获得会员的作用：在我们的服务中会以折扣的形式减免部分。<br>1.3 会员丢失及其免责声明：不是因为我们服务器崩溃而导致数据丢失的，包括但不限于盗号，施舍他人，遗失等任何自行行为或他人行为，您应当自己调查并处理，我们不承担任何责任。</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.10); border-radius: 28px; padding: 16px 20px; margin-top: 20px; transition: all 0.3s ease;">
+          <h3>🌐 方圆会</h3>
+          <p>欢迎您使用方圆会！为了您更好的使用以及社区的平衡，请仔细阅读并同意下述条款。</p>
+          <ul>
+            <li>1.1 什么是方圆会？方圆会是为聊天及社区提供服务与支持而特批的一个会。负责管辖是否有违禁内容，处理建议等职责。</li>
+            <li>1.2 需要的权限：网络权限，方便你与他人沟通，这是必要的。您不同意权限，将无法添加好友，并将聊天记录发给对方。</li>
+            <li>1.3 用户规则：诚实守信、文明交流、禁止商业化、后果自担。</li>
+            <li>1.4 隐私政策：仅收集最必要的信息，绝不收集地理位置、通讯录等。</li>
+            <li>1.5 违规处理：警告、冻结服务券、永久封禁账号、拉入黑名单。</li>
+            <li>1.6 最终解释权归方圆工作室所有。</li>
+          </ul>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.08); border-radius: 28px; padding: 16px 20px; margin-top: 20px; transition: all 0.3s ease;">
+          <ol style="color: #065a73; font-size: 1rem; list-style-type: decimal;">
+            <li><strong>管理 v1.0</strong> — 方圆工作室名下的服务的线上平台，管理APP第一代！</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更新日志 -->
+    <section id="changelog" class="section-marker">
+      <div class="glass-card">
+        <h1><i class="fas fa-history" style="color:#008bb5; margin-right: 10px;"></i>更新日志</h1>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date"><i class="far fa-calendar-alt"></i> 2026-08-01</div>
+            <div class="timeline-content">
+              <p><i class="fas fa-rocket"></i> 应用 v1.0 正式发布，开放注册与核心功能</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 联系我们 -->
+  <section id="contact" class="contact-full section-marker">
+    <div class="contact-inner">
+      <h1><i class="fas fa-address-card" style="margin-right: 12px; color: #7ac8e0;"></i>联系我们</h1>
+      <div class="contact-grid">
+        <div class="contact-item"><i class="fas fa-phone-alt"></i><span>电话 (短信) : 18856205717</span></div>
+        <div class="contact-item"><i class="fab fa-weixin"></i><span>微信 : Ncwgfzh5717</span></div>
+        <div class="contact-item"><i class="fab fa-tiktok"></i><span>抖音 : 75186073398</span></div>
+      </div>
+      <div class="contact-footer"><i class="fas fa-copyright"></i> 方圆工作室 · 真诚服务</div>
+    </div>
+  </section>
+</body>
+</html>
