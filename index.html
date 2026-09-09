@@ -417,103 +417,149 @@
       margin-left: 10px;
     }
 
-    /* 时间轴 - 增加悬停动效 */
-    .timeline {
-      position: relative;
-      padding-left: 30px;
-      margin: 20px 0 10px;
-    }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 8px;
-      top: 8px;
-      bottom: 8px;
-      width: 3px;
-      background: linear-gradient(180deg, #4bb5d6, #7fc9e0, #b0dce8);
-      border-radius: 6px;
-      opacity: 0.6;
-      transition: opacity 0.3s ease;
-    }
-    .timeline:hover::before {
-      opacity: 1;
+    /* ==========================================================
+       更新日志 - 优化图标版本
+       ========================================================== */
+    .timeline-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .timeline-item {
       position: relative;
-      padding: 0 0 28px 28px;
+      padding: 0 0 16px 32px;
       animation: timelineFadeIn 0.6s ease forwards;
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(16px);
     }
-    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
-    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
-    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
-    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
-    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+    .timeline-item:nth-child(1) { animation-delay: 0.05s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.10s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.15s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.20s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.25s; }
+    .timeline-item:nth-child(6) { animation-delay: 0.30s; }
+    .timeline-item:nth-child(7) { animation-delay: 0.35s; }
 
     @keyframes timelineFadeIn {
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* 时间轴竖线 */
     .timeline-item::before {
       content: '';
       position: absolute;
-      left: -26px;
-      top: 8px;
-      width: 14px;
-      height: 14px;
-      background: #e3f4fa;
-      border: 3px solid #008bb5;
+      left: 10px;
+      top: 28px;
+      bottom: 0;
+      width: 2.5px;
+      background: linear-gradient(180deg, #4bb5d6, #7fc9e0, #b0dce8);
+      border-radius: 4px;
+      opacity: 0.4;
+    }
+    .timeline-item:last-child::before {
+      bottom: 50%;
+    }
+
+    /* 图标圆点 */
+    .timeline-item .tl-icon {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      box-shadow: 0 0 0 4px rgba(0, 160, 200, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      flex-shrink: 0;
     }
-    .timeline-item:hover::before {
-      background: #b0e4f0;
-      transform: scale(1.25);
-      box-shadow: 0 0 0 8px rgba(0, 160, 200, 0.12);
-    }
-
-    .timeline-item .timeline-date {
-      font-weight: 600;
-      color: #065a73;
-      font-size: 0.9rem;
-      letter-spacing: 0.3px;
-      display: inline-block;
-      padding: 0 12px 0 0;
-      margin-bottom: 2px;
-      transition: color 0.3s;
-    }
-    .timeline-item:hover .timeline-date {
-      color: #0099cc;
+    .timeline-item:hover .tl-icon {
+      transform: scale(1.15);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
     }
 
-    .timeline-item .timeline-content {
+    /* 各阶段图标颜色 */
+    .tl-icon.icon-start { background: linear-gradient(135deg, #43a047, #66bb6a); }
+    .tl-icon.icon-peak { background: linear-gradient(135deg, #f9a825, #ffca28); }
+    .tl-icon.icon-crisis { background: linear-gradient(135deg, #e53935, #ef5350); }
+    .tl-icon.icon-revival { background: linear-gradient(135deg, #1e88e5, #42a5f5); }
+    .tl-icon.icon-build { background: linear-gradient(135deg, #8e24aa, #ab47bc); }
+    .tl-icon.icon-release { background: linear-gradient(135deg, #00897b, #26a69a); }
+    .tl-icon.icon-future { background: linear-gradient(135deg, #546e7a, #78909c); }
+
+    .timeline-item .tl-content {
       background: rgba(255, 255, 255, 0.3);
       backdrop-filter: blur(4px);
-      border-radius: 24px;
-      padding: 12px 20px;
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 20px;
+      padding: 10px 18px;
       border: 1px solid rgba(255, 255, 255, 0.5);
       box-shadow: 0 4px 12px rgba(0, 60, 90, 0.02);
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin-left: 4px;
     }
-    .timeline-item .timeline-content:hover {
+    .timeline-item .tl-content:hover {
       background: rgba(255, 255, 255, 0.55);
-      border-color: rgba(0, 160, 200, 0.25);
-      transform: translateX(6px) scale(1.01);
+      border-color: rgba(0, 160, 200, 0.2);
+      transform: translateX(4px) scale(1.01);
       box-shadow: 0 8px 24px rgba(0, 60, 90, 0.06);
     }
-    .timeline-item .timeline-content p { margin: 0; color: #1a3d4a; }
-    .timeline-item .timeline-content i {
+
+    .timeline-item .tl-date {
+      font-weight: 600;
+      color: #065a73;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+      display: inline-block;
+      background: rgba(0, 140, 180, 0.06);
+      padding: 0 12px 0 0;
+      margin-bottom: 1px;
+      transition: color 0.3s;
+    }
+    .timeline-item:hover .tl-date {
+      color: #0099cc;
+    }
+
+    .timeline-item .tl-content p {
+      margin: 0;
+      color: #1a3d4a;
+      font-size: 0.95rem;
+    }
+    .timeline-item .tl-content p i {
+      margin-right: 6px;
       color: #008bb5;
-      margin-right: 8px;
-      width: 20px;
+      width: 18px;
+      text-align: center;
       transition: transform 0.3s ease;
     }
-    .timeline-item .timeline-content:hover i {
-      transform: scale(1.2) rotate(-5deg);
+    .timeline-item .tl-content:hover p i {
+      transform: scale(1.15) rotate(-4deg);
     }
+
+    .timeline-item .tl-content .tl-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 12px;
+      border-radius: 40px;
+      margin-left: 8px;
+      vertical-align: middle;
+      letter-spacing: 0.3px;
+    }
+    .tl-label.label-start { background: rgba(76, 175, 80, 0.15); color: #2e7d32; }
+    .tl-label.label-peak { background: rgba(255, 193, 7, 0.15); color: #e65100; }
+    .tl-label.label-crisis { background: rgba(229, 57, 53, 0.12); color: #c62828; }
+    .tl-label.label-revival { background: rgba(30, 136, 229, 0.12); color: #0d47a1; }
+    .tl-label.label-build { background: rgba(142, 36, 170, 0.12); color: #6a1b9a; }
+    .tl-label.label-release { background: rgba(0, 137, 123, 0.12); color: #004d40; }
+    .tl-label.label-future { background: rgba(84, 110, 122, 0.12); color: #37474f; }
 
     /* 联系我们 - 全宽黑色方块，内部卡片悬停动效 */
     .contact-full {
@@ -609,14 +655,15 @@
         padding: 0 16px;
       }
       h1 { font-size: 1.8rem; }
-      .timeline { padding-left: 20px; }
-      .timeline-item { padding-left: 20px; }
-      .timeline-item::before { left: -18px; width: 12px; height: 12px; }
+      .timeline-item { padding-left: 28px; }
+      .timeline-item .tl-icon { width: 30px; height: 30px; font-size: 0.8rem; }
+      .timeline-item::before { left: 7px; }
       .contact-full { padding: 30px 16px 30px; }
       .contact-full .contact-item { padding: 10px 18px; font-size: 0.9rem; border-radius: 40px; }
       .beta-card { padding: 24px 20px; }
       .beta-card .beta-title { font-size: 1.4rem; }
       .beta-card .btn-beta { padding: 12px 30px; font-size: 1.0rem; }
+      .timeline-item .tl-content .tl-label { font-size: 0.6rem; padding: 0 10px; }
     }
     @media (max-width: 480px) {
       .glass-card { padding: 18px 16px; }
@@ -624,6 +671,7 @@
       .contact-full .contact-grid { flex-direction: column; align-items: stretch; }
       .contact-full .contact-item { justify-content: center; }
       .beta-card .beta-header i { font-size: 1.6rem; }
+      .timeline-item .tl-content p { font-size: 0.85rem; }
     }
     .section-marker { scroll-margin-top: 85px; }
 
@@ -655,7 +703,7 @@
   <!-- 主内容 -->
   <div class="container">
     <!-- ==========================================================
-         内测通知卡片 (新增)
+         内测通知卡片
          ========================================================== -->
     <div class="beta-card">
       <div class="beta-header">
@@ -666,13 +714,14 @@
       <div class="beta-desc">
         <i class="fas fa-info-circle"></i> 当前应用开始内测，没有正式对外开放，里面全部关于服务内容均无效。
       </div>
-      <div class="beta-desc"style="color:red;font-size:8px">
-        <i class="fas fa-desc"style="color:red;"></i> 注意！进入后需要输入账号，若你不是测试员，尽量不要下载，等待应用开放后下载！
+      <div class="beta-desc" style="color:red; font-size:0.85rem;">
+        <i class="fas fa-exclamation-circle" style="color:red;"></i> 注意！进入后需要输入账号，若你不是测试员，尽量不要下载，等待应用开放后下载！
       </div>
       <div style="text-align: center; margin-top: 6px;">
-        <a href="./base.apk" class="btn-beta">
+        <a href="/base.apk" class="btn-beta">
           <i class="fas fa-download"></i> 下载内测版本
         </a>
+        <p style="color:grey;font-size:12px;">版本：v2.0.0</p>
       </div>
     </div>
 
@@ -690,24 +739,6 @@
       </div>
       <div style="font-size: 0.85rem; opacity: 0.4; margin-top: 6px;">完全免费 · 轻量流畅</div>
     </div>
-    <section id="intro" class="section-marker">
-      <div class="glass-card">
-
-        <h1><i style="color:#008bb5; margin-right: 10px;"></i>我们能帮助的</h1>
-        <p style="font-size: 1.1rem;">里面有没有您的困扰？我们或许能帮助你！</p>
-        <ul style="list-style-type: none; padding-left: 0; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
-          <li style="background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 40px; border:1px solid rgba(255,255,255,0.5); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default;">
-            <i style="color: #d4a017; margin-right: 6px;"></i> 代买服务，超方便！
-          </li><hr>
-            <p style="font-size: 1.1rem;color:gray;">不会/想取件？我们教/取。</p><hr>
-            <p style="font-size: 1.1rem;color:gray;">不敢去驿站？我们帮。</p><hr>
-            <p style="font-size: 1.1rem;color:gray;">不想让家长看到？我们藏。</p><hr>
-           <li style="background: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 40px; border:1px solid rgba(255,255,255,0.5); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default;">
-            <i style="color: #d4a017; margin-right: 6px;"></i> 无规则社区 · 畅所欲言
-            <p style="font-size: 1.1rem;color:gray;">无敏感词限制，随便发。没有上限的点赞，你自己也能给自己点赞，变成<i>小网红</i></p>
-          </li>
-        </ul>
-        <style>
 
     <!-- 介绍应用 -->
     <section id="intro" class="section-marker">
@@ -821,17 +852,77 @@
       </div>
     </section>
 
-    <!-- 更新日志 -->
+    <!-- ==========================================================
+         更新日志 - 优化图标版本
+         ========================================================== -->
     <section id="changelog" class="section-marker">
       <div class="glass-card">
         <h1><i class="fas fa-history" style="color:#008bb5; margin-right: 10px;"></i>更新日志</h1>
-        <div class="timeline">
+        <div class="timeline-wrapper">
+
+          <!-- 1. 成立 -->
           <div class="timeline-item">
-            <div class="timeline-date"><i class="far fa-calendar-alt"></i> 2026-08-01</div>
-            <div class="timeline-content">
-              <p><i class="fas fa-rocket"></i> 应用 v1.0 正式发布，开放注册与核心功能</p>
+            <div class="tl-icon icon-start"><i class="fas fa-flag"></i></div>
+            <div class="tl-content">
+              <div class="tl-date"><i class="far fa-calendar-alt"></i> 2025-11-10</div>
+              <p><i class="fas fa-seedling"></i> 一个课间的冥想，方圆工作室成立。<span class="tl-label label-start">启程</span></p>
             </div>
           </div>
+
+          <!-- 2. 三国鼎立 -->
+          <div class="timeline-item">
+            <div class="tl-icon icon-peak"><i class="fas fa-crown"></i></div>
+            <div class="tl-content">
+              <div class="tl-date"><i class="far fa-calendar-alt"></i> 2025-12-10</div>
+              <p><i class="fas fa-fire"></i> 服务全部上线，版本更新来到最新！巅峰时刻<span class="tl-label label-peak">鼎盛</span></p>
+            </div>
+          </div>
+
+          <!-- 3. 步入危机 -->
+          <div class="timeline-item">
+            <div class="tl-icon icon-crisis"><i class="fas fa-skull"></i></div>
+            <div class="tl-content">
+              <div class="tl-date"><i class="far fa-calendar-alt"></i> 2026-03-17</div>
+              <p><i class="fas fa-bolt"></i> 一次不经意的疏忽，差点让整个方圆工作室葬送。<span class="tl-label label-crisis">危机</span></p>
+            </div>
+          </div>
+
+          <!-- 4. 起死回生 -->
+          <div class="timeline-item">
+            <div class="tl-icon icon-revival"><i class="fas fa-heartbeat"></i></div>
+            <div class="tl-content">
+              <div class="tl-date"><i class="far fa-calendar-alt"></i> 2026-04-01</div>
+              <p><i class="fas fa-sync-alt"></i> 一切回到正轨，经验积攒，更小心的前行与发展。<span class="tl-label label-revival">重生</span></p>
+            </div>
+          </div>
+
+          <!-- 5. 创建APP -->
+          <div class="timeline-item">
+            <div class="tl-icon icon-build"><i class="fas fa-code"></i></div>
+            <div class="tl-content">
+              <div class="tl-date"><i class="far fa-calendar-alt"></i> 2026-07-25</div>
+              <p><i class="fas fa-mobile-alt"></i> 创建“管理”APP，开始搭建。<span class="tl-label label-build">开发</span></p>
+            </div>
+          </div>
+
+          <!-- 6. 完善并发布 -->
+          <div class="timeline-item">
+            <div class="tl-icon icon-release"><i class="fas fa-rocket"></i></div>
+            <div class="tl-content">
+              <div class="tl-date"><i class="far fa-calendar-alt"></i> 2026-09-01</div>
+              <p><i class="fas fa-check-circle"></i> 应用 v1.0 正式发布，开放注册与核心功能。<span class="tl-label label-release">发布</span></p>
+            </div>
+          </div>
+
+          <!-- 7. 展望未来 -->
+          <div class="timeline-item">
+            <div class="tl-icon icon-future"><i class="fas fa-ellipsis-h"></i></div>
+            <div class="tl-content">
+              <div class="tl-date"><i class="far fa-calendar-alt"></i> ———</div>
+              <p><i class="fas fa-hourglass-half"></i> <u>敬请期待我们后续的发展历程！</u><span class="tl-label label-future">未来</span></p>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
