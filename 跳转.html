@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方圆工作室 · 正在前往</title>
+<meta http-equiv="refresh" content="5;url=https://7f03f756.r21.cpolar.top">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #1c2b3a;
+    background:
+      radial-gradient(900px 520px at 15% 100%, rgba(120, 175, 255, 0.35), transparent 62%),
+      radial-gradient(760px 440px at 90% 88%, rgba(160, 210, 255, 0.30), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #f3f9ff 55%, #d9ecff 100%);
+    background-attachment: fixed;
+  }
+  .card {
+    width: min(92vw, 460px);
+    padding: 44px 36px 32px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+    box-shadow: 0 26px 70px rgba(47, 124, 255, 0.16);
+    backdrop-filter: blur(12px);
+  }
+  .logo {
+    width: 66px; height: 66px; margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 18px;
+    color: #fff; font-size: 30px; font-weight: bold;
+    background: linear-gradient(135deg, #4facfe 0%, #2f7cff 100%);
+    box-shadow: 0 12px 28px rgba(47, 124, 255, 0.35);
+    transform: rotate(-4deg);
+  }
+  h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: 1px; }
+  .sub { margin: 0 0 24px; font-size: 14px; color: #7c8ea3; }
+  .ring {
+    width: 92px; height: 92px; margin: 0 auto 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: conic-gradient(#4facfe 0deg, #e8f2ff 0deg);
+  }
+  .ring span {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25px; font-weight: bold; color: #2f7cff;
+  }
+  .btn {
+    display: inline-block; padding: 13px 30px;
+    border-radius: 14px; color: #fff; text-decoration: none;
+    font-size: 15px; font-weight: bold;
+    background: linear-gradient(135deg, #4facfe 0%, #2f7cff 100%);
+    box-shadow: 0 10px 26px rgba(47, 124, 255, 0.30);
+    transition: transform 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .url {
+    margin: 20px 0 0; padding: 10px 12px;
+    font-family: Consolas, monospace; font-size: 12px;
+    color: #6b7f95; background: #f4f9ff;
+    border-radius: 10px; word-break: break-all;
+  }
+  .tip {
+    margin: 14px 0 0; font-size: 12px; line-height: 1.7; color: #a3b1c2;
+  }
+  .stamp { margin-top: 18px; font-size: 11px; color: #c2cdd9; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">方</div>
+    <h1>方圆工作室</h1>
+    <p class="sub">新地址已就绪，正在带你前往…</p>
+    <div class="ring" id="ring"><span id="count">5</span></div>
+    <a class="btn" id="go" href="https://7f03f756.r21.cpolar.top">立即前往</a>
+    <p class="url">https://7f03f756.r21.cpolar.top</p>
+    <p class="tip">
+      如果 5 秒后没有自动跳转，请点击上面的按钮。<br>
+      本页面会在服务器地址变化后自动更新，建议收藏。
+    </p>
+    <div class="stamp">更新于 2026-12-01 12:54:25</div>
+  </main>
+  <noscript>
+    <p style="text-align:center;margin-top:20px;">请手动访问：<a href="https://7f03f756.r21.cpolar.top">https://7f03f756.r21.cpolar.top</a></p>
+  </noscript>
+  <script>
+    var TARGET = "https://7f03f756.r21.cpolar.top";
+    var total = 5, left = total;
+    var ring = document.getElementById('ring');
+    var count = document.getElementById('count');
+    var timer = setInterval(function () {
+      left--;
+      var deg = Math.round((total - Math.max(left, 0)) / total * 360);
+      ring.style.background = 'conic-gradient(#4facfe ' + deg + 'deg, #e8f2ff 0deg)';
+      count.textContent = left > 0 ? left : 0;
+      if (left <= 0) {
+        clearInterval(timer);
+        window.location.replace(TARGET);
+      }
+    }, 1000);
+    document.getElementById('go').addEventListener('click', function (e) {
+      e.preventDefault();
+      window.location.replace(TARGET);
+    });
+  </script>
+</body>
+</html>
