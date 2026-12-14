@@ -1,0 +1,12 @@
+{
+  "noticeVersion": 3,
+  "items": [
+    {
+      "id": 1,
+      "title": "公告功能已上线",
+      "body": "管理员可在发布中心发布公告、分发版本，App 会按 noticeVersion 自动刷新。",
+      "time": "2026-12-13 21:45",
+      "level": "info"
+    }
+  ]
+}
