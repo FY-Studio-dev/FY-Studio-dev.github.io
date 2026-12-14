@@ -1,11 +1,4 @@
 {
-  "online": true,
-  "versionCode": 45,
-  "versionName": "4.3.0",
-  "apkUrl": "https://7a4f2675.r21.cpolar.top/dl/fy.apk",
-  "md5": "8b58c101555dd39d828f9c40160307e8",
-  "size": 2402700,
-  "force": false,
-  "updatedAt": "2026-12-13 21:35",
-  "noticeVersion": 3
+  "online": false,
+  "msg": "服务器维护中"
 }
