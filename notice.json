@@ -1,12 +1,12 @@
 {
-  "noticeVersion": 5,
+  "noticeVersion": 6,
   "items": [
     {
       "id": 1,
-      "title": "公告功能已上线",
-      "body": "管理员可在发布中心发布公告、分发版本，App 会按 noticeVersion 自动刷新。",
-      "time": "2026-12-13 21:45",
-      "level": "info"
+      "title": "方圆工作室-公告测试",
+      "body": "测试公告稳定性，不上传任何数据，请放心使用",
+      "time": "2026-12-14 15:09",
+      "level": "warn"
     }
   ]
 }
