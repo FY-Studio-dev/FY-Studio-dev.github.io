@@ -1,4 +1,11 @@
 {
-  "online": false,
-  "msg": "服务器维护中"
+  "online": true,
+  "versionCode": 65,
+  "versionName": "4.9.6",
+  "apkUrl": "https://19d10476.r21.cpolar.top/dl/fy.apk",
+  "md5": "20f577b2e526b3154dd732611bb0d011",
+  "size": 2551389,
+  "force": true,
+  "updatedAt": "2026-12-15 13:27",
+  "noticeVersion": 8
 }
