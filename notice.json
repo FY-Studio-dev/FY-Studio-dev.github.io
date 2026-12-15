@@ -1,6 +1,13 @@
 {
-  "noticeVersion": 8,
+  "noticeVersion": 10,
   "items": [
+    {
+      "id": 3,
+      "title": "服务器关停一会通知",
+      "body": "2026/20/27→2026/23/59暂停网站访问，应用更新",
+      "time": "2026-12-15 20:27",
+      "level": "urgent"
+    },
     {
       "id": 1,
       "title": "方圆工作室-公告测试",
