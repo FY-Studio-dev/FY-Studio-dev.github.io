@@ -1,11 +1,18 @@
 {
-  "noticeVersion": 6,
+  "noticeVersion": 7,
   "items": [
     {
       "id": 1,
       "title": "方圆工作室-公告测试",
       "body": "测试公告稳定性，不上传任何数据，请放心使用",
       "time": "2026-12-14 15:09",
+      "level": "warn"
+    },
+    {
+      "id": 2,
+      "title": "Vision 4.9.5",
+      "body": "最新版本，若不是最新，去设置页最下面的“关于与更新”查看",
+      "time": "2026-12-15 11:49",
       "level": "warn"
     }
   ]
