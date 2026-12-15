@@ -1,5 +1,5 @@
 {
-  "noticeVersion": 7,
+  "noticeVersion": 8,
   "items": [
     {
       "id": 1,
@@ -10,7 +10,7 @@
     },
     {
       "id": 2,
-      "title": "Vision 4.9.5",
+      "title": "Vision 4.9.5更新通知",
       "body": "最新版本，若不是最新，去设置页最下面的“关于与更新”查看",
       "time": "2026-12-15 11:49",
       "level": "warn"
