@@ -1,11 +1,11 @@
 {
   "online": true,
-  "versionCode": 79,
-  "versionName": "4.9.21",
+  "versionCode": 82,
+  "versionName": "4.9.24",
   "apkUrl": "https://3b9cfab2.r6.cpolar.cn/dl/fy.apk",
-  "md5": "41c5d70d2573227567224def316049ee",
-  "size": 5161894,
+  "md5": "5e3acb21ab944d49bbbe92a2559ae378",
+  "size": 5173018,
   "force": false,
-  "updatedAt": "2026-12-21 11:34",
+  "updatedAt": "2026-12-23 23:05",
   "noticeVersion": 13
 }
