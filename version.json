@@ -5,7 +5,7 @@
   "apkUrl": "https://ribcage-constrict-caution.ngrok-free.dev/dl/fy.apk",
   "md5": "5e3acb21ab944d49bbbe92a2559ae378",
   "size": 5173018,
-  "force": false,
+  "force": true,
   "updatedAt": "2026-12-23 23:05",
   "noticeVersion": 15
 }
