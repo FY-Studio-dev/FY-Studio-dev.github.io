@@ -1,4 +1,11 @@
 {
-  "online": false,
-  "msg": "服务器维护中"
+  "online": true,
+  "versionCode": 84,
+  "versionName": "4.9.27",
+  "apkUrl": "https://7684311c.r6.cpolar.cn/dl/fy.apk",
+  "md5": "e10fd30c671f837b1ebb183493d1a7aa",
+  "size": 4299125,
+  "force": true,
+  "updatedAt": "2026-12-29 18:16",
+  "noticeVersion": 20
 }
